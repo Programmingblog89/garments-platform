@@ -1,0 +1,92 @@
+/*
+ * brand.css — Base brand storefront stylesheet
+ * Actual colours are driven by CSS variables generated from tenant theme.
+ * This file only contains structural / layout styles.
+ */
+
+/* ── Product grid ───────────────────────────────────────────── */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
+}
+
+/* ── Section headings ───────────────────────────────────────── */
+.section-heading {
+    font-family: var(--font-heading, 'Playfair Display', serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 1.5rem;
+}
+.section-heading::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: var(--color-primary);
+    margin-top: .5rem;
+    border-radius: 2px;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.btn-brand-primary {
+    background-color: var(--color-btn-primary, #212529);
+    color: var(--color-btn-primary-text, #fff) !important;
+    border-radius: var(--border-radius, 4px);
+    font-weight: 600;
+    transition: opacity .15s;
+    border: none;
+}
+.btn-brand-primary:hover    { opacity: .86; }
+.btn-brand-primary:disabled { opacity: .5; cursor: not-allowed; }
+
+.btn-brand-secondary {
+    background-color: var(--color-btn-secondary, #6c757d);
+    color: var(--color-btn-secondary-text, #fff) !important;
+    border-radius: var(--border-radius, 4px);
+    font-weight: 600;
+    transition: opacity .15s;
+    border: none;
+}
+.btn-brand-secondary:hover { opacity: .86; }
+
+/* ── Form controls ───────────────────────────────────────────── */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 .2rem rgba(0,0,0,.08);
+}
+
+/* ── Sale badge ─────────────────────────────────────────────── */
+.sale-badge {
+    position: absolute;
+    top: .75rem;
+    left: .75rem;
+    background: var(--color-accent);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 700;
+    padding: .2rem .5rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+/* ── Breadcrumb ─────────────────────────────────────────────── */
+.breadcrumb-item a { color: var(--color-primary); }
+.breadcrumb-item.active { color: var(--color-text-muted); }
+
+/* ── Empty state ─────────────────────────────────────────────── */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--color-text-muted);
+}
+.empty-state i { font-size: 3rem; margin-bottom: 1rem; display: block; }
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 576px) {
+    .section-heading { font-size: 1.4rem; }
+    .products-grid   { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+}
